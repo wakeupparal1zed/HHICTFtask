@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}HHI - Infra Notes{% endblock %}
+{% block content %}
+<section class="card reveal">
+  <p class="kicker">Internal Documentation</p>
+  <h1>Infrastructure Notes</h1>
+  <p>
+    Consolidated routing and host inventory. Several entries are historical and retained for
+    operational context.
+  </p>
+</section>
+
+<section class="layout-two">
+  <article class="card reveal">
+    <h2>Virtual Host Catalog</h2>
+    <ul class="feature-list">
+      {% for host in hosts %}
+      <li><code>{{ host }}</code></li>
+      {% endfor %}
+      
+      <!-- Restricted interface is available on admin.<public-host> -->
+      <li><code>vault.challenge.local</code> (deprecated)</li>
+      <li><code>billing.challenge.local</code> (planned)</li>
+    </ul>
+  </article>
+
+  <article class="card reveal">
+    <h2>Ops Memo Excerpt</h2>
+    <p>
+      Public dashboard intentionally excludes restricted routing metadata. Operations tooling is
+      available only on dedicated interfaces.
+    </p>
+    <div class="terminal">
+      <p><span>#</span> memo-id: OPS-77B</p>
+      <p><span>#</span> profile: fallback-compat</p>
+      <p><span>#</span> audit: pending</p>
+    </div>
+  </article>
+</section>
+
+<section class="card reveal">
+  <h2>Gateway Request Template</h2>
+  <pre class="code-block">GET /status HTTP/1.1
+Host: challenge.local
+User-Agent: edge-monitor/3.4</pre>
+  <p class="subtle">Template is sanitized for public documentation.</p>
+</section>
+{% endblock %}

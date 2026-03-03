@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Host Horizon Interface{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="noise"></div>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+
+    <header class="topbar shell reveal">
+      <a class="brand" href="/">
+        <span class="brand-logo">HHI</span>
+        <span class="brand-meta">
+          <strong>Host Horizon Interface</strong>
+          <small>vhost routing monitor</small>
+        </span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="env-chip">EDGE-EU-WEST-1</div>
+        <nav class="topnav">
+          <a href="/">Overview</a>
+          <a href="/about">About</a>
+          <a href="/docs">Infra Notes</a>
+          <a href="/status">Status</a>
+          <a href="/admin">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">{% block content %}{% endblock %}</main>
+
+    <footer class="footer shell reveal">
+      <p>Routing stack telemetry panel.</p>
+      <p class="subtle">Compatibility profile remains enabled for legacy gateways.</p>
+    </footer>
+  </body>
+</html>

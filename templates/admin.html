@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}HHI - Admin{% endblock %}
+{% block content %}
+<section class="card reveal state-success">
+  <p class="kicker">Admin Route Accepted</p>
+  <h1>Operations Secret Vault</h1>
+  <p>
+    Request validated from <code>{{ observed_host }}</code> via <code>{{ source_header }}</code>.
+  </p>
+  <div class="flag-box">{{ flag }}</div>
+  <p class="subtle">Issued at {{ issued_at }}</p>
+</section>
+{% endblock %}

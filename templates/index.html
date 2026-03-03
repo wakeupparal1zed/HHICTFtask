@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}HHI - Overview{% endblock %}
+{% block content %}
+<section class="hero card reveal">
+  <div class="hero-copy">
+    <p class="kicker">Edge deployment / virtual hosts</p>
+    <h1>Challenge Operations Dashboard</h1>
+    <p>
+      Public interface is delivered from <code>{{ main_host }}</code>. Route policies rely on
+      hostname segmentation between public and restricted surfaces.
+    </p>
+    <div class="chip-row">
+      <span class="chip">Release {{ app_version }}</span>
+      <span class="chip">Topology: vhost</span>
+      <span class="chip">Legacy forwarding: on</span>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <p class="hero-panel-title">Ingress snapshot</p>
+    <ul class="metric-list">
+      <li><span>Public host</span><strong>{{ main_host }}</strong></li>
+      <li><span>Restricted host</span><strong>hidden</strong></li>
+      <li><span>Fallback profile</span><strong>Enabled</strong></li>
+      <li><span>Edge workers</span><strong>12 online</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="layout-two">
+  <article class="card reveal">
+    <h2>Traffic Routing Notes</h2>
+    <p>
+      Requests are normalized by edge gateways and then dispatched by hostname. Compatibility
+      mode is still active for mixed internal proxy environments.
+    </p>
+    <div class="route-badges">
+      <span>api.challenge.local</span>
+      <span>cdn.challenge.local</span>
+      <span>ops.challenge.local</span>
+    </div>
+  </article>
+
+  <article class="card reveal">
+    <h2>Operator Feed</h2>
+    <p>
+      Incident queue is synced every 5 minutes from gateway logs. Some notes are intentionally
+      abstracted in this public panel.
+    </p>
+    <div class="terminal">
+      <p><span>$</span> route-check --service control-plane</p>
+      <p><span>&gt;</span> status: online</p>
+      <p><span>&gt;</span> current profile: compatibility-mode</p>
+    </div>
+  </article>
+</section>
+
+<section class="card reveal">
+  <h2>Control Surface</h2>
+  <div class="link-grid">
+    <a href="/about">
+      <strong>Platform About</strong>
+      <small>routing model and migration context</small>
+    </a>
+    <a href="/docs">
+      <strong>Infra Notes</strong>
+      <small>host catalog and operations excerpts</small>
+    </a>
+    <a href="/status">
+      <strong>Health Board</strong>
+      <small>service states and cluster roles</small>
+    </a>
+    <a href="/api/v1/infra">
+      <strong>Infra API</strong>
+      <small>raw JSON metadata for automations</small>
+    </a>
+  </div>
+</section>
+{% endblock %}

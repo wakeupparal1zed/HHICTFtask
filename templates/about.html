@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}HHI - About{% endblock %}
+{% block content %}
+<section class="card reveal">
+  <p class="kicker">Architecture Brief</p>
+  <h1>How Routing Works</h1>
+  <p>
+    The platform migrated from path-based segmentation to virtual-host routing. Public surface
+    remains on <code>{{ main_host }}</code>, while restricted interfaces are isolated.
+  </p>
+</section>
+
+<section class="layout-two">
+  <article class="card reveal">
+    <h2>Compatibility Layer</h2>
+    <p>
+      Older internal proxies still use mixed forwarding behavior. Compatibility mode is retained
+      until all gateways are migrated to strict routing policy.
+    </p>
+    <ul class="feature-list">
+      <li>Baseline route selection is hostname-based.</li>
+      <li>Proxy compatibility profile is still active.</li>
+      <li>Strict mode rollout is planned for a future release.</li>
+    </ul>
+  </article>
+
+  <article class="card reveal">
+    <h2>Service Host Mapping</h2>
+    <ul class="feature-list">
+      <li><code>{{ main_host }}</code> - public portal</li>
+      <li><code>api.challenge.local</code> - API edge</li>
+      <li><code>sso.challenge.local</code> - identity bridge</li>
+      <li><code>grafana.challenge.local</code> - metrics</li>
+    </ul>
+  </article>
+</section>
+{% endblock %}

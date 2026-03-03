@@ -1,0 +1,12 @@
+services:
+  host-header-classic:
+    build: .
+    container_name: host-header-classic
+    network_mode: host
+    command: ["gunicorn", "--bind", "0.0.0.0:7453", "app:app"]
+    environment:
+      FLAG: practice{y3t_4n0th3r_HH1}
+      MAIN_HOST: challenge.local
+      ADMIN_HOST: admin.challenge.local
+      APP_VERSION: 3.4.1
+    restart: unless-stopped

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}HHI - Status{% endblock %}
+{% block content %}
+<section class="card reveal">
+  <p class="kicker">Observability Panel</p>
+  <h1>Service Health Board</h1>
+  <p>Realtime snapshot from edge routing telemetry.</p>
+</section>
+
+<section class="card reveal">
+  <table class="status-table">
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>State</th>
+        <th>Assigned Host</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for service in services %}
+      <tr>
+        <td>{{ service.name }}</td>
+        <td>
+          <span class="badge {{ 'ok' if service.state == 'healthy' else 'warn' }}">{{ service.state }}</span>
+        </td>
+        <td><code>{{ service.host }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
